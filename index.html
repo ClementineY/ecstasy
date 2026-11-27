@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecstasy — Adaptive Music Intelligence</title>
+<meta name="description" content="Ecstasy builds adaptive music intelligence: music that responds in real time to context, content and emotion.">
+<style>
+  :root { --bg:#0a0a0f; --fg:#e8e6f0; --dim:#8a87a0; --accent:#b48cff; --accent2:#5ee0ff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.6; }
+  canvas#viz { position:fixed; inset:0; width:100%; height:100%; z-index:0; opacity:.55; }
+  main { position:relative; z-index:1; max-width:760px; margin:0 auto; padding:96px 24px 64px; }
+  h1 { font-size:64px; letter-spacing:-1px; font-weight:700; margin-bottom:8px;
+       background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { color:var(--dim); font-size:19px; margin-bottom:56px; }
+  h2 { font-size:22px; margin:44px 0 12px; }
+  p, li { font-size:16px; color:#c6c3d6; margin-bottom:10px; }
+  a { color:var(--accent2); text-decoration:none; }
+  ul { padding-left:20px; }
+  .card { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:12px; padding:20px 22px; margin:16px 0; }
+  footer { color:var(--dim); font-size:13px; margin-top:72px; border-top:1px solid rgba(255,255,255,.08); padding-top:20px; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--dim); }
+</style>
+</head>
+<body>
+<canvas id="viz"></canvas>
+<main>
+  <h1>Ecstasy</h1>
+  <p class="tag">Adaptive music intelligence — music that listens back.</p>
+
+  <h2>What we build</h2>
+  <p>Ecstasy is building a real-time adaptive music engine: music that responds to context, content and emotion as it plays. Instead of fixed tracks, our system generates and modulates music continuously — adapting harmony, rhythm and texture to games, interactive media and personal listening.</p>
+
+  <h2>Technology</h2>
+  <div class="card">
+    <ul>
+      <li>A browser-native generative audio engine built on the Web Audio API, streaming adaptive compositions with sub-second reaction times.</li>
+      <li>Emotion- and context-conditioning: musical state follows the state of the experience — scene, pace, tension — rather than looping static audio.</li>
+      <li>A measurement-first development process: adaptation quality is evaluated against perceptual listener studies, not just model-internal metrics.</li>
+    </ul>
+  </div>
+
+  <h2>Status</h2>
+  <p>Prototype stage, pre-incorporation, bootstrapped. Based in London, UK.</p>
+
+  <h2>Contact</h2>
+  <p class="mono">Clementine Yang, Founder — <a href="mailto:clementine.yang.chasse.neige@gmail.com">clementine.yang.chasse.neige@gmail.com</a></p>
+
+  <footer>© Ecstasy, London.</footer>
+</main>
+<script>
+const cv=document.getElementById('viz'),cx=cv.getContext('2d');
+let W,H; function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight} rs(); addEventListener('resize',rs);
+const N=160, t0=Date.now();
+function draw(){
+  const t=(Date.now()-t0)/1000;
+  cx.fillStyle='rgba(10,10,15,0.18)'; cx.fillRect(0,0,W,H);
+  const cy=H*0.62, mid=W/2;
+  for(let i=0;i<N;i++){
+    const x=(i/(N-1))*W;
+    const a=Math.sin(i*0.11+t*1.4)*Math.sin(i*0.031-t*0.7)*Math.sin(t*0.23+i*0.005);
+    const h=a*H*0.16*(0.5+0.5*Math.sin(t*0.13));
+    const hue=265+40*Math.sin(t*0.21+i*0.02);
+    cx.strokeStyle=`hsla(${hue},80%,65%,0.5)`;
+    cx.beginPath(); cx.moveTo(x,cy-h); cx.lineTo(x,cy+h); cx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
